@@ -31,25 +31,23 @@ export default function NewsletterBar() {
     }
 
     return (
-        <div className="border-b border-white/5 py-5 mb-4 relative overflow-hidden">
-            {/* Subtle glow */}
-            <div className="absolute top-1/2 left-1/4 w-64 h-8 bg-brand-gold/5 blur-[60px] rounded-full pointer-events-none" />
+        <div className="border-b border-white/10 py-8 md:py-10 mb-14 relative overflow-hidden">
 
-            <div className="container-custom relative z-10">
+            <div className="container-custom max-w-[1440px] relative z-10">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="text-center sm:text-left shrink-0">
-                        <p className="text-sm font-heading font-black text-white">
-                            Subscribe to <span className="text-brand-gold italic">Updates</span>
+                        <p className="font-display font-semibold text-[1.5rem] tracking-[-0.03em] text-white">
+                            Subscribe to <span className="text-brand-gold">updates</span>
                         </p>
-                        <p className="text-white/40 text-xs font-light mt-0.5">
+                        <p className="text-white/70 text-[14px] mt-1">
                             Latest news &amp; events. No spam, just impact.
                         </p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="w-full max-w-sm">
+                    <form onSubmit={handleSubmit} className="w-full max-w-md">
                         <div className="flex gap-2">
                             <div className="relative flex-1">
-                                <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none text-white/25">
+                                <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-white/50">
                                     <EnvelopeIcon className="w-4 h-4" />
                                 </div>
                                 <input
@@ -57,24 +55,22 @@ export default function NewsletterBar() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="Enter your email address"
+                                    aria-label="Email address"
+                                    autoComplete="email"
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-9 pr-3 text-white placeholder-white/25 focus:outline-none focus:border-brand-gold/40 transition-all text-xs"
+                                    className="w-full bg-white/5 border border-white/20 rounded-full h-12 pl-10 pr-4 text-white placeholder-white/50 focus:outline-none focus-visible:outline-none focus:border-brand-gold transition-colors text-[15px]"
                                 />
                             </div>
                             <button
                                 type="submit"
                                 disabled={status === "loading"}
-                                className={`px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest transition-all shrink-0
-                  ${status === "done"
-                                        ? "bg-green-500 text-white"
-                                        : "bg-brand-gold text-brand-blue hover:bg-white"
-                                    } disabled:opacity-50`}
+                                className={`btn !min-h-[3rem] !px-6 shrink-0 ${status === "done" ? "bg-green-600 text-white" : "btn-gold"} disabled:opacity-50`}
                             >
                                 {status === "loading" ? "…" : status === "done" ? "✓" : "Subscribe"}
                             </button>
                         </div>
-                        <p className="text-[10px] text-white/30 mt-2 leading-relaxed">
-                            By subscribing, you consent to our processing of your email in accordance with our <Link href="/privacy" className="text-brand-gold hover:underline font-bold">Privacy Policy</Link>. You can unsubscribe at any time.
+                        <p className="text-[12px] text-white/60 mt-3 leading-relaxed">
+                            By subscribing, you consent to our processing of your email in accordance with our <Link href="/privacy" className="text-brand-gold underline underline-offset-2 hover:text-white">Privacy Policy</Link>. You can unsubscribe at any time.
                         </p>
                         {status === "error" && (
                             <p className="text-brand-cranberry text-[10px] uppercase font-black tracking-widest mt-1.5">

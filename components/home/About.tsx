@@ -5,6 +5,7 @@ import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { UserGroupIcon, SparklesIcon } from "@heroicons/react/24/outline";
 import { motion, useInView, animate } from "framer-motion";
+import { Roll, Hand } from "@/components/shared/Swarna";
 
 function Counter({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -81,115 +82,85 @@ export default function About() {
   };
 
   return (
-    <section className="py-20 md:py-32 bg-white relative overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-brand-light/50 -skew-x-12 translate-x-1/2 -z-10" />
-      <div className="absolute bottom-20 left-10 w-64 h-64 bg-brand-gold opacity-5 blur-[100px] -z-10" />
+    <section aria-labelledby="about-title" className="py-24 md:py-36 bg-brand-ground relative overflow-hidden">
+      <div className="container-custom max-w-[1440px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-x-8 items-end">
 
-      <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-20 items-center">
-
-          {/* Visual Side */}
-          <motion.div 
+          {/* Visual side */}
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={imageContainerVariants}
             className="relative lg:col-span-7"
           >
-            <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-premium group aspect-[4/3] md:aspect-video">
-              <div className="absolute inset-0 bg-brand-blue/15 group-hover:bg-transparent transition-colors duration-700 z-10" />
+            <div className="relative rounded-[1.25rem] overflow-hidden group aspect-[4/3] md:aspect-[16/10] bg-brand-blue">
               <Image
                 src={aboutImage}
-                alt="Rotaract Team in Action"
+                alt="Members of the Rotaract Club of Swarna Bengaluru together at a club event"
                 fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover transition-transform duration-1000 group-hover:scale-103"
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover scale-[1.04] group-hover:scale-100 transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
               />
             </div>
 
-            {/* Floating Info Card */}
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="absolute bottom-3 right-3 sm:-bottom-6 sm:-right-4 lg:-bottom-10 lg:-right-4 glass p-3.5 sm:p-4 md:p-6 rounded-2xl sm:rounded-[2rem] shadow-xl max-w-[160px] sm:max-w-[200px] md:max-w-[240px] z-20 bg-white/90 sm:bg-white/85 backdrop-blur-xl border border-white/30"
-            >
-              <div className="flex flex-col gap-1">
-                <span className="text-xl sm:text-2xl md:text-3xl font-heading font-black text-brand-blue">
-                  <Counter value={memberCount} />+
-                </span>
-                <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-brand-gray/80 sm:text-brand-gray/60 leading-tight">
-                  Active Members Dedicated to Community Change
-                </span>
-                <div className="w-8 sm:w-10 h-1 bg-brand-gold mt-1 sm:mt-1.5 rounded-full" />
-              </div>
-            </motion.div>
-
-            <div className="absolute -top-10 -left-10 w-40 h-40 border-2 border-brand-azure/10 rounded-full -z-10" />
+            {/* Member count chip */}
+            <div className="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 bg-brand-ink text-white rounded-[1rem] px-5 py-4 flex items-center gap-4 max-w-[19rem]">
+              <span className="font-display font-bold text-[2.5rem] leading-none tracking-[-0.04em] text-brand-gold tabular-nums">
+                <Counter value={memberCount} />
+              </span>
+              <span className="text-[13px] leading-snug text-white/80">
+                people on this year&rsquo;s club roster
+              </span>
+            </div>
           </motion.div>
 
-          {/* Content Side */}
-          <motion.div 
+          {/* Content side */}
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={textContainerVariants}
-            className="space-y-8 md:space-y-10 mt-8 lg:mt-0 lg:col-span-5"
+            className="lg:col-span-5 lg:pl-6"
           >
-            <motion.div variants={textItemVariants}>
-              <span className="text-[10px] font-black text-brand-azure uppercase tracking-[0.3em] mb-4 md:mb-6 block">Who We Are</span>
-              <h2 className="text-4xl md:text-7xl font-heading font-black mb-6 md:mb-8 leading-[1.1]">
-                Together, <br />
-                <span className="text-brand-blue italic">Change is Possible!</span>
-              </h2>
-            </motion.div>
+            <motion.p variants={textItemVariants} className="label text-brand-muted mb-5">Who we are</motion.p>
+            <motion.h2 id="about-title" variants={textItemVariants} className="display-l !text-brand-ink mb-8">
+              Together, change <span className="italic font-normal text-brand-blue">is possible.</span>
+            </motion.h2>
 
-            <motion.div variants={textItemVariants} className="space-y-6 text-brand-gray/80 text-lg leading-relaxed font-light font-sans">
+            <motion.div variants={textItemVariants} className="space-y-5 text-brand-muted text-[17px] leading-[1.6]">
               <p>
-                Rotaract Club of Swarna Bengaluru (Formerly Rotaract Club of Bangalore Seshadripuram), emerged in the cradle of service dreamt by 15 young friends in Bengaluru in 2014.
+                Rotaract Club of Swarna Bengaluru (formerly Rotaract Club of Bangalore Seshadripuram)
+                emerged in the cradle of service dreamt by 15 young friends in Bengaluru in 2014.
               </p>
               <p>
-                Since inception, the team has grown bigger, serving the society. As a part of Rotary International, RCSB strives hard to Connect the World and also shouts out, "Together, Change is Possible!". Join us to Inspire and Serve.
+                Since then the team has grown, and so has the work. As part of Rotary International,
+                RCSB connects young people with the city through service, fellowship and professional
+                growth. Join us to inspire and serve.
               </p>
             </motion.div>
 
-            <motion.div variants={textItemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10 pt-6">
-              <div className="group space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-brand-azure/10 flex items-center justify-center text-brand-azure group-hover:bg-brand-azure group-hover:text-white transition-all duration-500 shadow-sm">
-                  <UserGroupIcon className="w-7 h-7 stroke-[1.5]" />
-                </div>
-                <div>
-                  <h4 className="font-heading font-black text-xl text-brand-blue mb-2 group-hover:text-brand-azure transition-colors">Leadership</h4>
-                  <p className="text-[10px] text-brand-gray/60 font-black leading-relaxed uppercase tracking-[0.1em]">
-                    Mentoring the next <br /> generation of changemakers.
-                  </p>
-                </div>
+            <motion.dl variants={textItemVariants} className="grid grid-cols-2 gap-6 mt-10 pt-8 border-t border-[rgba(11,31,69,0.12)]">
+              <div>
+                <dt className="flex items-center gap-2 font-display font-semibold text-[19px] text-brand-ink">
+                  <UserGroupIcon className="w-5 h-5 text-brand-blue" aria-hidden="true" />
+                  Leadership
+                </dt>
+                <dd className="mt-2 text-[15px] leading-snug text-brand-muted">Mentoring the next generation of changemakers.</dd>
               </div>
-
-              <div className="group space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-blue transition-all duration-500 shadow-sm">
-                  <SparklesIcon className="w-7 h-7 stroke-[1.5]" />
-                </div>
-                <div>
-                  <h4 className="font-heading font-black text-xl text-brand-blue mb-2 group-hover:text-brand-gold transition-colors">Impact</h4>
-                  <p className="text-[10px] text-brand-gray/60 font-black leading-relaxed uppercase tracking-[0.1em]">
-                    Executing service projects <br /> that matter to Bengaluru.
-                  </p>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2 font-display font-semibold text-[19px] text-brand-ink">
+                  <SparklesIcon className="w-5 h-5 text-brand-blue" aria-hidden="true" />
+                  Impact
+                </dt>
+                <dd className="mt-2 text-[15px] leading-snug text-brand-muted">Service projects that matter to Bengaluru.</dd>
               </div>
-            </motion.div>
+            </motion.dl>
 
-            <motion.div variants={textItemVariants} className="pt-4">
-              <Link href="/about" className="group inline-flex items-center gap-4 text-brand-blue font-black uppercase tracking-[0.2em] text-[10px] font-sans">
-                <span className="relative py-1">
-                  Discover our journey
-                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-brand-blue group-hover:w-full transition-all duration-300" />
-                </span>
-                <div className="w-10 h-10 rounded-full border border-brand-blue/20 flex items-center justify-center group-hover:bg-brand-blue group-hover:border-brand-blue group-hover:text-white transition-all duration-300 transform group-hover:translate-x-1">
-                  <span className="text-lg">&rarr;</span>
-                </div>
+            <motion.div variants={textItemVariants} className="mt-10">
+              <Link href="/about" className="group inline-flex items-center gap-4 font-display font-semibold text-[16px] text-brand-ink">
+                <Roll>Discover our journey</Roll>
+                <Hand className="text-brand-ink" />
               </Link>
             </motion.div>
           </motion.div>

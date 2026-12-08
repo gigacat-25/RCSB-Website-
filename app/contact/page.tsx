@@ -119,7 +119,7 @@ export default function ContactPage() {
                       <EnvelopeIcon className="w-6 h-6 md:w-8 md:h-8 stroke-2" />
                     </div>
                     <div>
-                      <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1 md:mb-2">Email Us</h4>
+                      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1 md:mb-2">Email Us</h3>
                       <p className="text-brand-blue font-black text-lg md:text-2xl tracking-tight mb-1 md:mb-2 break-all">rota.rcbs@gmail.com</p>
                       <p className="text-[9px] md:text-[11px] font-black text-[#00A1E0] uppercase tracking-widest">Typical response: 24h</p>
                     </div>
@@ -130,7 +130,7 @@ export default function ContactPage() {
                       <MapPinIcon className="w-6 h-6 md:w-8 md:h-8 stroke-2" />
                     </div>
                     <div>
-                      <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1 md:mb-2">Find Us</h4>
+                      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1 md:mb-2">Find Us</h3>
                       <p className="text-brand-blue font-black text-lg md:text-2xl tracking-tight mb-1 md:mb-2">Rotary House of Friendship, 11 Lavelle Road, Bengaluru</p>
                       <p className="text-[9px] md:text-[11px] font-black text-[#00A1E0] uppercase tracking-widest">Headquarters</p>
                     </div>
@@ -141,21 +141,21 @@ export default function ContactPage() {
                       <GlobeAltIcon className="w-6 h-6 md:w-8 md:h-8 stroke-2" />
                     </div>
                     <div>
-                      <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1 md:mb-2">Connect</h4>
+                      <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1 md:mb-2">Connect</h3>
                       <div className="flex items-center gap-2 md:gap-3 mt-1">
-                        <a href="https://www.instagram.com/rotaract_swarnabengaluru" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#e6683c] hover:to-[#bc1888] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
+                        <a href="https://www.instagram.com/rotaract_swarnabengaluru" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#e6683c] hover:to-[#bc1888] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
                           <FaInstagram className="w-4 h-4 md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://www.facebook.com/rotaractswarnabengaluru/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
+                        <a href="https://www.facebook.com/rotaractswarnabengaluru/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
                           <FaFacebookF className="w-4 h-4 md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://www.linkedin.com/company/rotaract-club-of-swarna-bengaluru/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-[#0077b5] hover:border-[#0077b5] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
+                        <a href="https://www.linkedin.com/company/rotaract-club-of-swarna-bengaluru/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-[#0077b5] hover:border-[#0077b5] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
                           <FaLinkedinIn className="w-4 h-4 md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://www.youtube.com/channel/UCE4XQBKSjPs8rj5xyH6FOxA" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
+                        <a href="https://www.youtube.com/channel/UCE4XQBKSjPs8rj5xyH6FOxA" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
                           <FaYoutube className="w-4 h-4 md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://x.com/RCSwarnaB" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-black hover:border-black hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
+                        <a href="https://x.com/RCSwarnaB" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) (opens in a new tab)" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue hover:bg-black hover:border-black hover:text-white transition-all duration-300 shadow-sm border border-slate-100 group">
                           <FaXTwitter className="w-4 h-4 md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
                         </a>
                       </div>
@@ -325,7 +325,7 @@ export default function ContactPage() {
                           className="w-4 h-4 mt-1 rounded border-slate-300 text-brand-blue focus:ring-brand-blue accent-brand-blue cursor-pointer shrink-0"
                         />
                         <label htmlFor="data-consent" className="text-xs text-brand-blue/60 leading-relaxed cursor-pointer select-none">
-                          I consent to the collection and processing of my name, email, phone number, and message to respond to my inquiry, in accordance with the <Link href="/privacy" className="text-brand-azure hover:underline font-bold" target="_blank">Privacy Policy</Link>. I understand I can withdraw this consent at any time.
+                          I consent to the collection and processing of my name, email, phone number, and message to respond to my inquiry, in accordance with the <Link href="/privacy" className="text-brand-azure hover:underline font-bold" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>. I understand I can withdraw this consent at any time.
                         </label>
                       </div>
 

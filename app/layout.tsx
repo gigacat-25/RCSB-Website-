@@ -8,6 +8,12 @@ import SubscribePopup from "@/components/newsletter/SubscribePopup";
 import AutoSubscribeOnLogin from "@/components/newsletter/AutoSubscribeOnLogin";
 import CookieConsent from "@/components/layout/CookieConsent";
 import SwarnaAIWidget from "@/components/ai/SwarnaAIWidget";
+import { Bricolage_Grotesque, Hanken_Grotesk, Playfair_Display, Noto_Sans_Kannada } from "next/font/google";
+
+const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
+const text = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-text", display: "swap" });
+const accent = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], style: ["italic", "normal"], variable: "--font-accent", display: "swap" });
+const kannada = Noto_Sans_Kannada({ subsets: ["kannada"], weight: ["700"], variable: "--font-kannada", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rotaractswarnabengaluru.in"),
@@ -38,7 +44,11 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://rotaractswarnabengaluru.in",
     siteName: "Rotaract Club of Swarna Bengaluru",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Rotaract Club of Swarna Bengaluru: the Rotary year dial" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -49,8 +59,9 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider>
-      <html lang="en" suppressHydrationWarning>
+      <html lang="en" suppressHydrationWarning className={`${display.variable} ${text.variable} ${accent.variable} ${kannada.variable}`}>
         <body className="min-h-screen flex flex-col font-sans bg-brand-light">
+          <a href="#main" className="skip-link">Skip to content</a>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -70,15 +81,10 @@ export default function RootLayout({
               })
             }}
           />
-          <div className="noise-overlay" />
-          <div className="fixed inset-0 -z-50 overflow-hidden pointer-events-none">
-            <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#0F3B82]/5 rounded-full blur-[120px] animate-pulse-soft" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#F7A81B]/5 rounded-full blur-[120px] animate-pulse-soft" style={{ animationDelay: "2s" }} />
-          </div>
           <Providers>
             <AutoSubscribeOnLogin />
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
             <Footer />
             <SubscribePopup />
             <CookieConsent />

@@ -3,7 +3,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { ChevronLeftIcon, ChevronRightIcon, CameraIcon } from "@heroicons/react/24/outline";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import { fixImageUrl } from "@/components/shared/Swarna";
 
 interface GallerySlide {
   id: number | string;
@@ -54,7 +55,7 @@ export default function EventGallery() {
                 id: `${item.id}-main`,
                 title: item.title,
                 caption: item.description || item.category,
-                image_url: item.image_url,
+                image_url: fixImageUrl(item.image_url),
                 order_index: time
               });
             }
@@ -67,7 +68,7 @@ export default function EventGallery() {
                     id: `${item.id}-gallery-${gIdx}`,
                     title: item.title,
                     caption: item.description || item.category,
-                    image_url: gUrl,
+                    image_url: fixImageUrl(gUrl),
                     order_index: time - (gIdx + 1) // slightly offset to keep ordering deterministic
                   });
                 });
@@ -91,140 +92,148 @@ export default function EventGallery() {
       .catch(() => setSlides(FALLBACK_SLIDES as GallerySlide[]));
   }, []);
 
-  const slideVariants = {
-    enter: {
-      opacity: 0,
-    },
-    center: {
-      opacity: 1,
-    },
-    exit: {
-      opacity: 0,
-    },
-  };
-
   const paginate = (newDirection: number) => {
     if (slides.length === 0) return;
     setDirection(newDirection);
     setCurrentIndex((prev) => (prev + newDirection + slides.length) % slides.length);
   };
 
+  const [paused, setPaused] = useState(false);
+
   useEffect(() => {
-    if (slides.length === 0) return;
+    if (slides.length === 0 || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => paginate(1), 6000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex, slides.length]);
+  }, [currentIndex, slides.length, paused]);
 
   const current = slides[currentIndex];
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <section className="py-20 md:py-32 bg-slate-900 border-y border-white/5 relative overflow-hidden">
-      {/* Mesh Background */}
-      <div className="absolute inset-0 bg-mesh-gradient opacity-20 pointer-events-none" />
-
-      <div className="container-custom relative z-10">
-        <div className="text-center mb-16 md:mb-20 animate-fade-up">
-          <span className="text-[10px] font-black text-brand-gold uppercase tracking-[0.5em] mb-4 block">
-            Event Gallery
-          </span>
-          <h2 className="text-4xl md:text-7xl font-heading font-black text-white italic">
-            Moments of <span className="text-brand-gold">Fellowship.</span>
-          </h2>
+    <section aria-labelledby="gallery-title" className="py-24 md:py-36 bg-brand-ink text-white relative overflow-hidden">
+      <div className="container-custom max-w-[1440px] relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <div>
+            <p className="label text-brand-gold mb-5">From the club archive</p>
+            <h2 id="gallery-title" className="display-l !text-white">
+              Moments of <span className="italic font-normal text-brand-gold">fellowship.</span>
+            </h2>
+          </div>
+          {slides.length > 0 && (
+            <p className="label text-white/70 tabular-nums" aria-live="polite">
+              <span className="text-white">{pad(currentIndex + 1)}</span> / {pad(slides.length)}
+            </p>
+          )}
         </div>
 
         {slides.length === 0 ? (
-          // Skeleton while loading
-          <div className="relative h-[400px] md:h-[600px] w-full max-w-6xl mx-auto rounded-[2rem] md:rounded-[3rem] bg-slate-800 animate-pulse" />
+          <div className="relative aspect-[4/5] sm:aspect-[16/9] w-full rounded-[1.25rem] bg-white/5 animate-pulse" />
         ) : (
-          <div className="relative h-[400px] md:h-[600px] w-full max-w-6xl mx-auto group">
-            <AnimatePresence initial={false} custom={direction}>
-              <motion.div
-                key={currentIndex}
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{
-                  opacity: { duration: 0.3, ease: "easeInOut" }
-                }}
-                className="absolute inset-0 cursor-grab active:cursor-grabbing"
-              >
-                <div className="relative h-full w-full rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl border border-white/10 group/card">
-                  <Image
-                    src={current.image_url}
-                    alt={current.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 1200px"
-                    className="object-cover transition-transform duration-[2000ms] group-hover/card:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent" />
+          <div
+            className="relative"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+          >
+            <div className="relative aspect-[4/5] sm:aspect-[16/9] w-full rounded-[1.25rem] overflow-hidden bg-brand-blue">
+              <AnimatePresence initial={false} custom={direction}>
+                <motion.div
+                  key={currentIndex}
+                  custom={direction}
+                  initial={{ clipPath: direction >= 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }}
+                  animate={{ clipPath: "inset(0 0 0 0%)" }}
+                  exit={{ opacity: 1, transition: { duration: 1.1 } }}
+                  transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0"
+                >
+                  <motion.div
+                    initial={{ scale: 1.12 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-0"
+                  >
+                    {/* Many club images are posters: show the whole frame over a blurred copy of itself */}
+                    <Image
+                      src={current.image_url}
+                      alt=""
+                      fill
+                      sizes="400px"
+                      quality={40}
+                      className="object-cover blur-2xl scale-110 opacity-60"
+                    />
+                    <Image
+                      src={current.image_url}
+                      alt={current.title}
+                      fill
+                      sizes="(max-width: 1440px) 100vw, 1344px"
+                      className="object-contain md:object-contain"
+                    />
+                  </motion.div>
+                  
+                </motion.div>
+              </AnimatePresence>
 
-                  <div className="absolute bottom-8 left-6 right-6 md:bottom-16 md:left-16 md:right-16">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3 }}
-                      className="max-w-2xl"
-                    >
-                      <div className="flex items-center gap-3 mb-2 md:mb-4">
-                        <div className="w-6 md:w-8 h-[1px] bg-brand-gold" />
-                        <span className="text-[9px] md:text-[10px] font-black text-brand-gold uppercase tracking-[0.3em] font-sans">
-                          Feature Story
-                        </span>
-                      </div>
-                      <h3 className="text-2xl md:text-5xl font-heading font-black text-white mb-3 md:mb-6 leading-tight">
-                        {current.title}
-                      </h3>
-                      {current.caption && (
-                        <p className="text-sm md:text-lg text-white/60 font-light leading-relaxed line-clamp-3 md:line-clamp-none">
-                          {current.caption}
-                        </p>
-                      )}
-                    </motion.div>
-                  </div>
+            </div>
 
-                  <div className="absolute top-6 right-6 md:top-10 md:right-10">
-                    <div className="px-4 py-2 md:px-6 md:py-3 glass rounded-full flex items-center gap-2 md:gap-3">
-                      <CameraIcon className="w-4 h-4 text-brand-gold" />
-                      <span className="text-[9px] md:text-[10px] font-black text-white uppercase tracking-widest leading-none">
-                        RCSB Archives
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
 
-            {/* Navigation Controls */}
-            <div className="absolute -bottom-10 md:-bottom-16 left-1/2 -translate-x-1/2 flex items-center gap-4 md:gap-8">
+              <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[8.5rem] md:min-h-[11rem]">
+                <motion.div
+                  key={`cap-${currentIndex}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  className="lg:col-span-9"
+                >
+                  <h3 className="font-display font-bold text-white text-[1.75rem] md:text-[3rem] leading-[1.02] tracking-[-0.035em] mb-3 md:mb-4">
+                    {current.title}
+                  </h3>
+                  {current.caption && (
+                    <p className="text-[15px] md:text-[17px] text-white/80 leading-relaxed line-clamp-2 md:line-clamp-3 max-w-2xl">
+                      {current.caption}
+                    </p>
+                  )}
+                </motion.div>
+              </div>
+            {/* Controls */}
+            <div className="mt-6 md:mt-8 flex items-center gap-5">
               <button
+                type="button"
                 onClick={() => paginate(-1)}
-                className="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-brand-gold hover:text-slate-950 hover:border-brand-gold transition-all group/nav"
+                aria-label="Previous photo"
+                className="group w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-brand-gold hover:text-brand-ink hover:border-brand-gold transition-colors duration-300"
               >
-                <ChevronLeftIcon className="w-5 h-5 md:w-6 md:h-6 group-hover/nav:-translate-x-1 transition-transform" />
+                <ChevronLeftIcon className="w-5 h-5 transition-transform duration-500 group-hover:-translate-x-0.5" />
               </button>
-              <div className="flex items-center gap-4">
-                {slides.map((_, idx) => (
+              <button
+                type="button"
+                onClick={() => paginate(1)}
+                aria-label="Next photo"
+                className="group w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-brand-gold hover:text-brand-ink hover:border-brand-gold transition-colors duration-300"
+              >
+                <ChevronRightIcon className="w-5 h-5 transition-transform duration-500 group-hover:translate-x-0.5" />
+              </button>
+              <div className="flex-1 hidden sm:flex items-center gap-1.5 ml-4" role="group" aria-label="Choose a photo">
+                {slides.map((s, idx) => (
                   <button
-                    key={idx}
+                    type="button"
+                    key={s.id}
                     onClick={() => {
                       setDirection(idx > currentIndex ? 1 : -1);
                       setCurrentIndex(idx);
                     }}
-                    className={`h-1 rounded-full transition-all duration-500 ${idx === currentIndex ? "w-8 md:w-12 bg-brand-gold" : "w-3 md:w-4 bg-white/20 hover:bg-white/40"
-                      }`}
-                  />
+                    aria-label={`Photo ${idx + 1}: ${s.title}`}
+                    aria-current={idx === currentIndex ? "true" : undefined}
+                    className="group flex-1 py-3"
+                  >
+                    <span
+                      className={`block h-[2px] rounded-full transition-colors duration-500 ${idx === currentIndex ? "bg-brand-gold" : "bg-white/25 group-hover:bg-white/60"}`}
+                    />
+                  </button>
                 ))}
               </div>
-              <button
-                onClick={() => paginate(1)}
-                className="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-brand-gold hover:text-slate-950 hover:border-brand-gold transition-all group/nav"
-              >
-                <ChevronRightIcon className="w-5 h-5 md:w-6 md:h-6 group-hover/nav:translate-x-1 transition-transform" />
-              </button>
             </div>
           </div>
         )}

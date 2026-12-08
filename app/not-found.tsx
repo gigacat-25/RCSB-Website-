@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Hand } from "@/components/shared/Swarna";
 import {
   HomeIcon,
   FolderIcon,
@@ -62,102 +63,61 @@ export default function NotFound() {
   ];
 
   return (
-    <div className="relative min-h-[85vh] flex items-center justify-center px-4 py-16 md:py-24 overflow-hidden bg-slate-950/95 text-white">
-      {/* Dynamic Background Glow & Shapes */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-blue/20 rounded-full blur-[140px] animate-pulse-soft" />
-        <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-brand-gold/15 rounded-full blur-[120px] animate-pulse-soft" style={{ animationDelay: "2s" }} />
-        <div className="absolute top-10 left-10 w-[300px] h-[300px] bg-brand-azure/15 rounded-full blur-[100px] animate-pulse-soft" style={{ animationDelay: "4s" }} />
-        
-        {/* Subtle grid pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
-      </div>
+    <section className="relative overflow-hidden bg-brand-ink text-white pt-36 pb-24 md:pt-44 md:pb-32">
+      {/* An empty dial: no month is marked for this address */}
+      <svg aria-hidden="true" viewBox="0 0 600 600" className="pointer-events-none absolute -right-40 top-16 w-[40rem] h-[40rem] md:right-[-6rem] opacity-60">
+        <circle cx="300" cy="300" r="284" fill="none" stroke="rgba(247,168,27,0.35)" />
+        <circle cx="300" cy="300" r="262" fill="none" stroke="#F7A81B" strokeWidth="1.5" />
+        {Array.from({ length: 120 }, (_, i) => {
+          const a = (i * 3 * Math.PI) / 180;
+          const major = i % 10 === 0;
+          return (
+            <line key={i} x1={300 + 284 * Math.sin(a)} y1={300 - 284 * Math.cos(a)} x2={300 + (major ? 268 : 276) * Math.sin(a)} y2={300 - (major ? 268 : 276) * Math.cos(a)} stroke={major ? "#F7A81B" : "rgba(247,168,27,0.45)"} strokeWidth={major ? 2 : 1} />
+          );
+        })}
+        <path d="M 300 4 l -9 -16 h 18 z" fill="#F7A81B" />
+      </svg>
 
-      <div className="relative z-10 max-w-5xl w-full mx-auto text-center">
+      <div className="container-custom max-w-[1440px] relative">
+        <p className="label text-brand-gold mb-6">Error 404</p>
+        <h1 className="display-xl !text-white max-w-4xl">
+          This page isn&rsquo;t on <span className="italic font-normal text-brand-gold">the dial.</span>
+        </h1>
+        <p className="mt-8 max-w-xl text-[18px] leading-[1.55] text-white/80">
+          The page you are looking for might have been moved or renamed. Every project, award and story
+          the club has published is still here; pick a way back in.
+        </p>
 
-        {/* Big 404 Visual Graphic */}
-        <div className="relative mb-6 select-none animate-fade-up">
-          <h1 className="text-8xl sm:text-9xl md:text-[13rem] font-heading font-black tracking-tighter leading-none bg-clip-text text-transparent bg-gradient-to-b from-white via-white/80 to-white/20 drop-shadow-2xl">
-            404
-          </h1>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs sm:text-sm font-black uppercase tracking-[0.3em] px-6 py-2 rounded-full bg-brand-gold text-brand-blue shadow-lg shadow-brand-gold/20 transform rotate-[-3deg]">
-            Wandered Off Map
-          </div>
-        </div>
-
-        {/* Heading & Subtitle */}
-        <div className="max-w-2xl mx-auto mb-10 space-y-4 animate-fade-up" style={{ animationDelay: "150ms" }}>
-          <h2 className="text-2xl sm:text-4xl font-heading font-bold text-white tracking-tight">
-            Oops! You've Explored Beyond Our Grid
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed font-light">
-            The page you are looking for might have been moved, renamed, or is temporarily offline. 
-            Don't worry—let's guide you back to the right path!
-          </p>
-        </div>
-
-        {/* Primary CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-16 animate-fade-up" style={{ animationDelay: "300ms" }}>
-          <Link
-            href="/"
-            className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-gold via-yellow-400 to-amber-500 text-brand-blue font-black text-sm uppercase tracking-widest shadow-xl shadow-brand-gold/20 hover:shadow-brand-gold/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 overflow-hidden"
-          >
-            <span className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-            <HomeIcon className="w-5 h-5 relative z-10 stroke-[2.5]" />
-            <span className="relative z-10">Back To Homepage</span>
+        <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <Link href="/" className="btn btn-gold">
+            <HomeIcon className="w-5 h-5" aria-hidden="true" />
+            <span>Back to homepage</span>
           </Link>
-
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm uppercase tracking-wider backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300"
-          >
-            <EnvelopeIcon className="w-5 h-5 text-brand-azure" />
-            <span>Contact Support</span>
+          <Link href="/contact" className="btn btn-line-light">
+            <EnvelopeIcon className="w-5 h-5" aria-hidden="true" />
+            <span>Contact support</span>
           </Link>
         </div>
 
-        {/* Section Divider */}
-        <div className="relative mb-12 flex items-center justify-center">
-          <div className="w-full border-t border-white/10" />
-          <span className="absolute bg-slate-950 px-4 text-xs uppercase tracking-[0.25em] font-bold text-slate-500">
-            Or Explore Popular Destinations
-          </span>
-        </div>
-
-        {/* Quick Destination Navigation Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left animate-fade-up" style={{ animationDelay: "450ms" }}>
-          {quickLinks.map((item, idx) => {
+        <h2 className="mt-20 md:mt-28 mb-6 label !text-white/70 font-sans">Popular destinations</h2>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/15 border border-white/15 rounded-[1.25rem] overflow-hidden">
+          {quickLinks.map((item) => {
             const IconComponent = item.icon;
             return (
-              <Link
-                key={idx}
-                href={item.href}
-                className="group relative p-6 rounded-3xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-brand-gold/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-gold/10"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`p-3 rounded-2xl bg-gradient-to-br ${item.color} border border-white/10`}>
-                    <IconComponent className="w-6 h-6 stroke-[2]" />
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 group-hover:text-brand-gold group-hover:border-brand-gold/30 transition-colors">
-                    {item.badge}
+              <li key={item.href} className="bg-brand-ink">
+                <Link href={item.href} className="group flex items-start gap-4 p-6 md:p-8 h-full hover:bg-[#10275a] transition-colors">
+                  <IconComponent className="w-6 h-6 text-brand-gold shrink-0 mt-1" aria-hidden="true" />
+                  <span className="flex-1">
+                    <span className="block font-display font-semibold text-[1.35rem] tracking-[-0.03em] text-white">{item.title}</span>
+                    <span className="block mt-1.5 text-[15px] text-white/70 leading-snug">{item.description}</span>
                   </span>
-                </div>
-
-                <h3 className="text-lg font-heading font-bold text-white mb-1.5 group-hover:text-brand-gold transition-colors flex items-center justify-between">
-                  <span>{item.title}</span>
-                  <span className="text-slate-500 group-hover:text-brand-gold group-hover:translate-x-1 transition-all duration-300">
-                    &rarr;
-                  </span>
-                </h3>
-
-                <p className="text-xs text-slate-400 font-light leading-relaxed">
-                  {item.description}
-                </p>
-              </Link>
+                  <Hand className="text-white" />
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }

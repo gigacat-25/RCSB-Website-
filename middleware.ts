@@ -33,7 +33,11 @@ export default isClerkEnabled
       const isApiAdmin = req.nextUrl.pathname.startsWith("/api/admin");
       const isAdminPage = req.nextUrl.pathname.startsWith("/admin");
 
-      if (isAdminPage || isApiAdmin || !isPublic) {
+      // Only the admin area needs a session. Every other route is public, so unknown
+      // URLs fall through to the designed 404 instead of bouncing to the sign-in page.
+      // (isPublic is kept for reference/documentation of the public surface.)
+      void isPublic;
+      if (isAdminPage || isApiAdmin) {
         await auth.protect();
       }
     })

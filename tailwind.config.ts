@@ -17,12 +17,18 @@ const config: Config = {
           gray: "#333333",      // Dark typography
           light: "#F8F9FA",     // Light background
           white: "#FFFFFF",
+          ink: "#0B1F45",       // Deep Rotary navy (text, dark chapters)
+          muted: "#4A5873",     // Secondary text, AA on light
+          ground: "#F7F8FB",    // Cool paper ground
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        heading: ["Playfair Display", "serif"],
-        poppins: ["Poppins", "sans-serif"],
+        sans: ["var(--font-text)", "system-ui", "sans-serif"],
+        heading: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        accent: ["var(--font-accent)", "Georgia", "serif"],
+        kannada: ["var(--font-kannada)", "sans-serif"],
+        poppins: ["var(--font-display)", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-up": "fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",

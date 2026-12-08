@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-32 pb-16 md:pt-20">
+    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-32 pb-16 md:pt-36">
       {/* Background */}
       <div className="absolute inset-0 z-0">
         <video
@@ -40,12 +40,6 @@ export default function Hero() {
 
       <div className="container-custom relative z-10 text-white w-full">
         <div className="max-w-4xl mx-auto md:mx-0">
-          {/* Tagline */}
-          <div className="inline-flex items-center gap-2 px-4.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em] mb-6 md:mb-8">
-            <span className="w-1.5 h-1.5 bg-brand-gold rounded-full animate-pulse" />
-            Together, Change is Possible
-          </div>
-
           {/* Heading - Rendered directly for instant LCP */}
           <h1 className="text-[2.75rem] leading-[1.1] sm:text-5xl md:text-8xl font-heading font-black text-white mb-6 md:mb-8 tracking-tight">
             Grow your <span className="text-brand-gold">leadership</span>, <br className="hidden sm:block" />

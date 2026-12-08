@@ -5,7 +5,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useUser, useClerk } from "@clerk/nextjs";
 import { motion, AnimatePresence } from "framer-motion";
-import { isAdmin } from "@/lib/admin";
+import { Roll } from "@/components/shared/Swarna";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -89,17 +90,17 @@ function AuthSection({ scrolled = false }: { scrolled?: boolean }) {
     <div className="flex items-center gap-5">
       <button
         onClick={() => openSignIn()}
-        className={`text-[11px] font-black uppercase tracking-[0.25em] whitespace-nowrap transition-colors ${scrolled ? "text-brand-blue hover:text-brand-azure" : "text-white hover:text-brand-gold"
+        className={`text-[14px] font-semibold whitespace-nowrap transition-colors ${scrolled ? "text-brand-ink" : "text-white"
           }`}
       >
-        Log In
+        <Roll>Log In</Roll>
       </button>
 
       <button
         onClick={() => openSignUp()}
-        className="bg-brand-gold text-brand-blue text-[11px] font-black uppercase tracking-[0.2em] px-7 py-2.5 rounded-full hover:bg-yellow-400 transition-colors whitespace-nowrap shadow-md active:scale-95"
+        className="btn btn-gold !min-h-[2.75rem] !px-6 !text-[14px] whitespace-nowrap"
       >
-        Join Us
+        <Roll>Join Us</Roll>
       </button>
     </div>
   );
@@ -111,10 +112,16 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    // Read scroll through ScrollTrigger (driven by Lenis on the GSAP ticker), not a raw listener.
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => setScrolled(self.scroll() > 12),
+      onRefresh: (self) => setScrolled(self.scroll() > 12),
+    });
+    setScrolled(window.scrollY > 12);
+    return () => st.kill();
+  }, [pathname]);
 
   useEffect(() => {
     setOpen(false);
@@ -138,7 +145,7 @@ export default function Navbar() {
       {/* Background Layer — Handles Glassmorphism & Scrolled State */}
       <div
         className={`absolute inset-0 transition-all duration-500 -z-10 ${scrolled || open
-            ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100"
+            ? "bg-[#F7F8FB]/92 backdrop-blur-md border-b border-[rgba(11,31,69,0.08)]"
             : "bg-transparent"
           }`}
         style={{
@@ -149,42 +156,45 @@ export default function Navbar() {
       <div className={`max-w-screen-xl mx-auto px-6 md:px-8 flex items-center justify-between transition-all duration-500 ${scrolled ? "h-[72px]" : "h-[88px]"
         }`}>
         {/* Logo */}
-        <Link href="/" className="shrink-0 relative z-50 flex items-center">
+        <Link
+          href="/"
+          aria-label="Rotaract Club of Swarna Bengaluru, home"
+          className="shrink-0 relative z-50 flex items-center rounded-full"
+        >
           <Image
             src="/logo.png"
-            alt="Rotaract Swarna Bengaluru"
+            alt=""
             width={160}
             height={64}
             priority
-            className={`transition-all duration-500 w-auto object-contain ${scrolled ? "h-12 md:h-14" : "h-16 md:h-20"
-              }`}
+            className={`transition-all duration-500 w-auto object-contain ${scrolled ? "h-11 md:h-12" : "h-12 md:h-14"}`}
           />
         </Link>
 
         {/* Desktop Nav Links — Center */}
-        <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1 text-[12px] font-bold uppercase tracking-[0.15em] whitespace-nowrap transition-colors duration-300 group ${isActive
-                    ? scrolled ? "text-brand-blue" : "text-white"
+                aria-current={isActive ? "page" : undefined}
+                className={`relative py-2 text-[14px] font-semibold whitespace-nowrap transition-colors duration-300 ${isActive
+                    ? scrolled ? "text-brand-ink" : "text-white"
                     : scrolled
-                      ? "text-brand-gray hover:text-brand-blue"
-                      : "text-white/60 hover:text-white"
+                      ? "text-brand-muted hover:text-brand-ink"
+                      : "text-white/75 hover:text-white"
                   }`}
               >
-                {link.label}
-                {isActive ? (
+                <Roll>{link.label}</Roll>
+                {isActive && (
                   <motion.span
                     layoutId="activeNavIndicator"
-                    className="absolute -bottom-1 left-0 h-[2.5px] bg-brand-gold rounded-full w-full"
+                    aria-hidden="true"
+                    className="absolute -bottom-1.5 left-1/2 -ml-[3px] h-[6px] w-[6px] bg-brand-gold rounded-full"
                     transition={{ type: "spring", stiffness: 350, damping: 26 }}
                   />
-                ) : (
-                  <span className="absolute -bottom-1 left-0 h-[2px] bg-brand-gold/60 rounded-full w-0 group-hover:w-full transition-all duration-300" />
                 )}
               </Link>
             );
@@ -204,7 +214,9 @@ export default function Navbar() {
               ? "text-white" // Menu is dark, so X should be white
               : (scrolled ? "text-brand-blue hover:bg-gray-100" : "text-white hover:bg-white/10")
             }`}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           <div className="w-6 flex flex-col gap-[5px]">
             <span className={`block h-[2px] bg-current rounded-full transition-all duration-300 ${open ? "rotate-45 translate-y-[7px] w-6" : "w-6"}`} />
@@ -222,9 +234,10 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden fixed inset-0 bg-[#0a0f1e]/98 backdrop-blur-2xl z-40 overflow-y-auto"
+            id="mobile-menu"
+            className="lg:hidden fixed inset-0 bg-brand-ink z-40 overflow-y-auto"
           >
-            <div className="flex flex-col items-center justify-center min-h-screen py-12 px-6 gap-6">
+            <nav aria-label="Mobile" className="flex flex-col items-start justify-center min-h-screen pt-28 pb-12 px-8 gap-3">
               {navLinks.map((link, idx) => {
                 const isActive = pathname === link.href;
                 return (
@@ -237,9 +250,11 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className={`text-2xl font-black uppercase tracking-[0.2em] transition-all duration-300 ${isActive ? "text-white scale-110" : "text-brand-gold hover:text-white"
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex items-center gap-3 font-display text-[2.5rem] leading-[1.05] font-bold tracking-[-0.04em] transition-colors duration-300 ${isActive ? "text-brand-gold" : "text-white hover:text-brand-gold"
                         }`}
                     >
+                      {isActive && <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-brand-gold" />}
                       {link.label}
                     </Link>
                   </motion.div>
@@ -250,7 +265,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + navLinks.length * 0.04, duration: 0.4 }}
-                className="w-full max-w-xs mt-4 pt-10 border-t border-white/10 flex flex-col gap-4"
+                className="w-full max-w-sm mt-6 pt-8 border-t border-white/15 flex flex-col gap-3"
               >
                 <MobileAuth />
               </motion.div>
@@ -259,12 +274,12 @@ export default function Navbar() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.3 + navLinks.length * 0.04, duration: 0.5 }}
-                className="mt-8 flex flex-col items-center gap-2 opacity-40"
+                className="mt-8 flex flex-col items-start gap-2 opacity-60"
               >
                 <Image src="/logo.png" alt="RCSB" width={100} height={40} className="h-10 w-auto grayscale invert brightness-0 object-contain" />
-                <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white">Swarna Bengaluru</p>
+                <p className="text-[12px] font-semibold text-white">Swarna Bengaluru</p>
               </motion.div>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import NewsletterBar from "@/components/newsletter/NewsletterBar";
+import { Roll } from "@/components/shared/Swarna";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -12,134 +13,139 @@ export default function Footer() {
 
   if (pathname?.startsWith("/admin")) return null;
 
-  return (
-    <footer className="bg-slate-950 text-white pt-8 pb-12 relative overflow-hidden">
-      {/* Decorative background Elements */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-blue via-brand-gold to-brand-azure" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-blue/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+  const discover = [
+    { href: "/about", label: "Who We Are" },
+    { href: "/projects", label: "Impact Portfolio" },
+    { href: "/awards", label: "Awards & Milestones" },
+    { href: "/blogs", label: "Blogs" },
+    { href: "/team", label: "Leadership" },
+    { href: "/past-presidents", label: "Past Presidents" },
+  ];
+  const action = [
+    { href: "/contact", label: "Join the Tribe" },
+    { href: "/contact", label: "Direct Support" },
+    { href: "/contact", label: "Collaborate" },
+  ];
+  const socials = [
+    { href: "https://www.facebook.com/rotaractswarnabengaluru/", label: "Facebook", Icon: FaFacebookF },
+    { href: "https://www.instagram.com/rotaract_swarnabengaluru", label: "Instagram", Icon: FaInstagram },
+    { href: "https://www.linkedin.com/company/rotaract-club-of-swarna-bengaluru/", label: "LinkedIn", Icon: FaLinkedinIn },
+    { href: "https://www.youtube.com/channel/UCE4XQBKSjPs8rj5xyH6FOxA", label: "YouTube", Icon: FaYoutube },
+    { href: "https://x.com/RCSwarnaB", label: "X (Twitter)", Icon: FaXTwitter },
+  ];
 
+  const linkCls = "group inline-flex text-[15px] text-white/75 hover:text-white transition-colors";
+
+  return (
+    <footer className="bg-brand-ink text-white pt-4 pb-10 relative overflow-hidden">
       <NewsletterBar />
 
-      <div className="container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
-
-          {/* Brand Column */}
-          <div className="space-y-8">
-            <Link href="/" className="inline-block group">
+      <div className="container-custom max-w-[1440px] relative">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12 mb-16 md:mb-24">
+          <div className="col-span-2 lg:col-span-4 space-y-6">
+            <Link href="/" className="inline-block" aria-label="Rotaract Club of Swarna Bengaluru, home">
               <Image
                 src="/logo.png"
-                alt="Rotaract Swarna Bengaluru Logo"
+                alt=""
                 width={180}
                 height={72}
                 loading="lazy"
-                className="h-24 w-auto object-contain brightness-0 invert group-hover:scale-105 transition-transform duration-500"
+                className="h-16 md:h-20 w-auto object-contain brightness-0 invert"
               />
             </Link>
-            <p className="text-white/60 text-sm leading-relaxed font-light">
-              Working Towards a Brighter Future. Join us to Inspire and Serve.
+            <p className="text-white/75 text-[15px] leading-relaxed max-w-xs">
+              Service, fellowship and leadership in Bengaluru since 2014.
             </p>
           </div>
 
-          {/* Links Column */}
-          <div>
-            <h3 className="font-heading font-black text-xs uppercase tracking-[0.3em] mb-10 text-brand-gold">Discover</h3>
-            <ul className="flex flex-col gap-5">
-              <li><Link href="/about" className="text-[13px] text-white/60 hover:text-white transition-all hover:translate-x-2 inline-flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-brand-gold rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                Who We Are
-              </Link></li>
-              <li><Link href="/projects" className="text-[13px] text-white/60 hover:text-white transition-all hover:translate-x-2 inline-flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-brand-gold rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                Impact Portfolio
-              </Link></li>
-              <li><Link href="/awards" className="text-[13px] text-white/60 hover:text-white transition-all hover:translate-x-2 inline-flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-brand-gold rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                Awards & Milestones
-              </Link></li>
-              <li><Link href="/contact" className="text-[13px] text-white/60 hover:text-white transition-all hover:translate-x-2 inline-flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-brand-gold rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                Contact Us
-              </Link></li>
+          <nav aria-labelledby="f-discover" className="lg:col-span-2 lg:col-start-6">
+            <h2 id="f-discover" className="label !text-brand-gold mb-6 font-sans">Discover</h2>
+            <ul className="flex flex-col gap-3">
+              {discover.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className={linkCls}><Roll>{l.label}</Roll></Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Get Involved Column */}
-          <div>
-            <h3 className="font-heading font-black text-xs uppercase tracking-[0.3em] mb-10 text-brand-gold">Action</h3>
-            <ul className="flex flex-col gap-5">
-              <li><Link href="/contact" className="text-[13px] text-white/60 hover:text-white transition-all hover:translate-x-2 inline-flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-brand-azure rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                Join the Tribe
-              </Link></li>
-              <li><Link href="/contact" className="text-[13px] text-white/60 hover:text-white transition-all hover:translate-x-2 inline-flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-brand-azure rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                Direct Support
-              </Link></li>
-              <li><Link href="/contact" className="text-[13px] text-white/60 hover:text-white transition-all hover:translate-x-2 inline-flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-brand-azure rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                Collaborate
-              </Link></li>
+          <nav aria-labelledby="f-action" className="lg:col-span-2">
+            <h2 id="f-action" className="label !text-brand-gold mb-6 font-sans">Get involved</h2>
+            <ul className="flex flex-col gap-3">
+              {action.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className={linkCls}><Roll>{l.label}</Roll></Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact Column */}
-          <div>
-            <h3 className="font-heading font-black text-xs uppercase tracking-[0.3em] mb-10 text-brand-gold">Reach Out</h3>
-            <address className="not-italic space-y-6">
-              <div className="flex flex-col gap-1">
-                <p className="text-white font-bold text-sm">Headquarters</p>
-                <p className="text-white/60 text-xs font-light leading-relaxed">Rotary House of Friendship, 11 Lavelle Road, Bengaluru</p>
-              </div>
-              <div className="flex flex-col gap-1">
-                <p className="text-white font-bold text-sm">Inquiries</p>
-                <a href="mailto:rota.rcbs@gmail.com" className="text-brand-azure text-xs font-black uppercase tracking-widest hover:text-white transition-colors">rota.rcbs@gmail.com</a>
-              </div>
+          <div className="col-span-2 lg:col-span-3">
+            <h2 className="label !text-brand-gold mb-6 font-sans">Reach out</h2>
+            <address className="not-italic space-y-5 text-[15px]">
+              <p className="text-white/75 leading-relaxed">
+                <span className="block text-white font-semibold">Headquarters</span>
+                Rotary House of Friendship, 11 Lavelle Road, Bengaluru
+              </p>
+              <p>
+                <span className="block text-white font-semibold">Inquiries</span>
+                <a href="mailto:rota.rcbs@gmail.com" className="text-brand-gold underline underline-offset-4 decoration-brand-gold/40 hover:decoration-brand-gold transition-colors">
+                  rota.rcbs@gmail.com
+                </a>
+              </p>
             </address>
           </div>
-
         </div>
 
-        <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex flex-col md:flex-row items-center justify-between w-full gap-6 md:gap-8">
-            <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4 text-[11px] font-black uppercase tracking-[0.2em] text-white/30 flex-wrap">
-              <span>&copy; {currentYear} Rotaract Club of Swarna Bengaluru</span>
-              <span className="hidden md:block w-1 h-1 bg-white/10 rounded-full" />
-              <span>Service Above Self</span>
-              <span className="hidden md:block w-1 h-1 bg-white/10 rounded-full" />
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <span className="hidden md:block w-1 h-1 bg-white/10 rounded-full" />
-              <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            </div>
+        {/* Wordmark: the club's name, with ಸ್ವರ್ಣ (gold) beneath it */}
+        <div aria-hidden="true" className="relative select-none border-t border-white/10 pt-10 md:pt-14">
+          <p className="font-display font-bold text-[17vw] sm:text-[12vw] lg:text-[9.6vw] leading-[0.86] tracking-[-0.06em] text-white sm:whitespace-nowrap">
+            Swarna <br className="sm:hidden" /><span className="text-brand-gold">Bengaluru</span>
+          </p>
+          <span className="absolute right-0 -top-5 sm:-top-8 translate-y-[-100%] font-kannada font-bold text-[14vw] sm:text-[6vw] leading-none text-transparent [-webkit-text-stroke:1px_rgba(247,168,27,0.5)]">
+            ಸ್ವರ್ಣ
+          </span>
+        </div>
 
-            <div className="text-xs md:text-[13px] font-black uppercase tracking-[0.2em] text-white/50 bg-white/5 px-4 py-2 rounded-xl border border-white/5 flex items-center gap-2">
-              <Image
-                src="/thescene-logo.png"
-                alt="The Scene Co. Logo"
-                width={48}
-                height={48}
-                loading="lazy"
-                className="w-12 h-12 rounded-md object-contain"
-              />
-              <span>Developed by <a href="https://thescene.co.in" target="_blank" rel="noopener noreferrer" className="text-brand-gold hover:text-white transition-colors">The Scene Co.</a></span>
-            </div>
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-white/65">
+            <span>&copy; {currentYear} Rotaract Club of Swarna Bengaluru</span>
+            <span>Service Above Self</span>
+            <Link href="/privacy" className="hover:text-white transition-colors underline-offset-4 hover:underline">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors underline-offset-4 hover:underline">Terms</Link>
           </div>
 
-          <div className="flex items-center justify-center gap-2 md:gap-3">
-            <a href="https://www.facebook.com/rotaractswarnabengaluru/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-[#1877F2] transition-all duration-300 text-white group">
-              <FaFacebookF className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:scale-110 transition-transform" />
-            </a>
-            <a href="https://www.instagram.com/rotaract_swarnabengaluru" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#e6683c] hover:to-[#bc1888] hover:border-transparent transition-all duration-300 text-white group">
-              <FaInstagram className="w-4 h-4 md:w-4.5 md:h-4.5 group-hover:scale-110 transition-transform" />
-            </a>
-            <a href="https://www.linkedin.com/company/rotaract-club-of-swarna-bengaluru/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#0077b5] hover:border-[#0077b5] transition-all duration-300 text-white group">
-              <FaLinkedinIn className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:scale-110 transition-transform" />
-            </a>
-            <a href="https://www.youtube.com/channel/UCE4XQBKSjPs8rj5xyH6FOxA" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#FF0000] hover:border-[#FF0000] transition-all duration-300 text-white group">
-              <FaYoutube className="w-4 h-4 md:w-4.5 md:h-4.5 group-hover:scale-110 transition-transform" />
-            </a>
-            <a href="https://x.com/RCSwarnaB" target="_blank" rel="noopener noreferrer" className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:border-white transition-all duration-300 text-white hover:text-black group">
-              <FaXTwitter className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:scale-110 transition-transform" />
-            </a>
+          <ul className="flex items-center gap-2">
+            {socials.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} (opens in a new tab)`}
+                  className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-brand-gold hover:border-brand-gold hover:text-brand-ink transition-colors duration-300"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-3 text-[13px] text-white/65">
+            <Image
+              src="/thescene-logo.png"
+              alt=""
+              width={40}
+              height={40}
+              loading="lazy"
+              className="w-10 h-10 rounded-md object-contain bg-white/5"
+            />
+            <span>
+              Developed by{" "}
+              <a href="https://thescene.co.in" target="_blank" rel="noopener noreferrer" className="text-brand-gold underline underline-offset-4 decoration-brand-gold/40 hover:decoration-brand-gold">
+                The Scene Co.
+              </a>
+            </span>
           </div>
         </div>
       </div>

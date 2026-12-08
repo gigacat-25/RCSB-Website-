@@ -37,3 +37,7 @@ next-env.d.ts
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# QA build output and screenshots
+/.next-qa/
+/.shots/

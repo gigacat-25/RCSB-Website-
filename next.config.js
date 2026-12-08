@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets a production build for QA live beside a running dev server (NEXT_DIST_DIR=.next-qa).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,

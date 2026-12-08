@@ -2,80 +2,75 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Roll } from "@/components/shared/Swarna";
 
 export default function ContactCTA() {
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
   };
-
   const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" as any },
-    },
+    hidden: { opacity: 0, y: 24 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as any } },
   };
 
   return (
-    <section className="py-20 md:py-32 bg-white relative">
-      <div className="container-custom">
-        <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-          className="relative rounded-[2.5rem] md:rounded-[4rem] p-8 md:p-24 overflow-hidden shadow-premium group"
-        >
-          {/* Dynamic Background */}
-          <div className="absolute inset-0 bg-brand-blue z-0" />
-          <div className="absolute inset-0 bg-mesh-gradient opacity-60 mix-blend-overlay z-0" />
+    <section aria-labelledby="cta-title" className="bg-brand-gold text-brand-ink relative overflow-hidden">
+      {/* A slice of the dial: the year keeps turning */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 600"
+        className="pointer-events-none absolute -right-[18rem] -top-[10rem] w-[44rem] h-[44rem] md:-right-[10rem] text-brand-ink/15 animate-[spin_240s_linear_infinite] motion-reduce:animate-none"
+      >
+        <circle cx="300" cy="300" r="284" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="300" cy="300" r="262" fill="none" stroke="currentColor" strokeWidth="1" />
+        {Array.from({ length: 120 }, (_, i) => {
+          const a = (i * 3 * Math.PI) / 180;
+          const major = i % 10 === 0;
+          const r1 = 284;
+          const r2 = major ? 256 : 270;
+          return (
+            <line
+              key={i}
+              x1={300 + r1 * Math.sin(a)}
+              y1={300 - r1 * Math.cos(a)}
+              x2={300 + r2 * Math.sin(a)}
+              y2={300 - r2 * Math.cos(a)}
+              stroke="currentColor"
+              strokeWidth={major ? 2 : 1}
+            />
+          );
+        })}
+      </svg>
 
-          {/* Decorative glass elements */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-azure/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 z-0" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-brand-gold/10 rounded-full blur-[80px] -translate-x-1/2 translate-y-1/2 z-0" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 md:gap-16 text-center lg:text-left">
-            <div className="max-w-2xl">
-              <motion.span variants={itemVariants} className="text-[10px] font-black text-brand-gold uppercase tracking-[0.4em] mb-4 md:mb-6 block font-sans">
-                Join the movement
-              </motion.span>
-              <motion.h2 variants={itemVariants} className="text-4xl md:text-7xl font-heading font-black text-white mb-6 md:mb-8 leading-[1.1]">
-                Ready to make a <br className="hidden sm:block" />
-                <span className="text-brand-gold italic">Real Difference?</span>
-              </motion.h2>
-              <motion.p variants={itemVariants} className="text-blue-50/80 text-lg md:text-xl font-light leading-relaxed max-w-xl mx-auto lg:mx-0 font-sans">
-                Join the Rotaract Club of Swarna Bengaluru. Work towards a brighter future and connect the world.
-              </motion.p>
-            </div>
-
-            <motion.div 
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 md:gap-6 w-full sm:w-auto shrink-0"
-            >
-              <Link
-                href="/contact"
-                className="px-8 py-4 md:px-12 md:py-6 bg-brand-gold text-brand-blue font-black uppercase tracking-[0.2em] text-[10px] rounded-2xl hover:bg-white transition-all shadow-[0_20px_40px_rgba(247,168,27,0.3)] hover:shadow-2xl hover:-translate-y-1 active:translate-y-0 active:scale-98 text-center w-full sm:w-auto font-sans"
-              >
-                Send us a Message
-              </Link>
-              <Link
-                href="/contact"
-                className="px-8 py-4 md:px-12 md:py-6 bg-white/10 backdrop-blur-md border border-white/20 text-white font-black uppercase tracking-[0.2em] text-[10px] rounded-2xl hover:bg-white/20 transition-all hover:-translate-y-1 active:translate-y-0 active:scale-98 text-center w-full sm:w-auto font-sans"
-              >
-                Become a Member
-              </Link>
-            </motion.div>
-          </div>
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.25 }}
+        variants={containerVariants}
+        className="container-custom max-w-[1440px] relative py-24 md:py-36"
+      >
+        <motion.p variants={itemVariants} className="label text-brand-ink/80 mb-6">
+          Open to students and young professionals aged 18 to 30
+        </motion.p>
+        <motion.h2 id="cta-title" variants={itemVariants} className="display-xl !text-brand-ink max-w-5xl">
+          Ready to make a <span className="italic font-normal">real difference?</span>
+        </motion.h2>
+        <motion.p variants={itemVariants} className="mt-8 text-[18px] md:text-[20px] leading-[1.55] max-w-xl text-brand-ink/85">
+          Join the Rotaract Club of Swarna Bengaluru. Work towards a brighter future and connect the world.
+        </motion.p>
+        <motion.div variants={itemVariants} className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <Link href="/contact" className="btn btn-ink">
+            <Roll>Become a Member</Roll>
+          </Link>
+          <Link
+            href="/contact"
+            className="btn border border-brand-ink/40 text-brand-ink hover:text-white before:bg-brand-ink"
+          >
+            <Roll>Send us a Message</Roll>
+          </Link>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

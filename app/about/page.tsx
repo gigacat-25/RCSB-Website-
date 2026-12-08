@@ -17,7 +17,7 @@ import MembershipModalButton from '@/components/membership/MembershipModalButton
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-    title: 'About Us | Rotaract Club of Swarna Bengaluru',
+    title: 'About Us',
     description: 'Learn about Rotaract Club of Swarna Bengaluru - a youth-led Rotary organization providing community service, fellowship, networking, and leadership in Bengaluru.',
     alternates: {
         canonical: '/about',
@@ -105,7 +105,7 @@ export default function AboutPage() {
                             About <span className="text-brand-gold italic">Us.</span>
                         </h1>
                         <p className="text-white/90 text-lg md:text-xl font-light leading-relaxed max-w-2xl">
-                            Service &bull; Fellowship &bull; Leadership &mdash; building stronger communities in Bengaluru and beyond.
+                            Service, fellowship and leadership: building stronger communities in Bengaluru and beyond.
                         </p>
                     </div>
                 </div>
@@ -121,7 +121,7 @@ export default function AboutPage() {
                                 Rotaract brings together young people (18+) to take action through service, develop leadership skills, and build friendships across the world.
                             </p>
                             <p className="text-lg text-brand-gray/80 mb-6 leading-relaxed">
-                                In 2019, Rotary's Council on Legislation elevated Rotaract to a distinct type of Rotary membership &mdash; strengthening its voice and impact globally.
+                                In 2019, Rotary's Council on Legislation made Rotaract a distinct type of Rotary membership, strengthening its voice and impact globally.
                             </p>
                             <ul className="space-y-4 text-lg text-brand-gray/80 pl-2">
                                 <li className="flex items-start gap-4">
@@ -169,7 +169,7 @@ export default function AboutPage() {
 
                         <div className="flex-1 relative z-10">
                             <p className="text-xl text-brand-blue font-medium mb-6 leading-relaxed">
-                                We're a youth-led club in Bengaluru. We learn by doing&mdash;serving our neighbourhoods, building leadership, and making friendships that last.
+                                We're a youth-led club in Bengaluru. We learn by doing: serving our neighbourhoods, building leadership, and making friendships that last.
                             </p>
 
                             <ul className="space-y-5 text-lg text-brand-gray/80 mb-8 pl-2">
@@ -183,7 +183,7 @@ export default function AboutPage() {
                                 </li>
                                 <li className="flex items-start gap-4">
                                     <span className="w-2 h-2 rounded-full bg-brand-gold mt-2"></span>
-                                    <span><strong>Inclusive, welcoming culture</strong>&mdash;students and young professionals (18+) are all invited.</span>
+                                    <span><strong>Inclusive, welcoming culture:</strong> students and young professionals (18+) are all invited.</span>
                                 </li>
                             </ul>
 
@@ -191,7 +191,7 @@ export default function AboutPage() {
                                 Rotaract Club of Swarna Bengaluru (Formerly Rotaract Club of Bangalore Seshadripuram), emerged in the cradle of service dreamt by 15 young friends in Bengaluru in 2014. Since inception, the team has grown bigger, serving the society. Based across Bengaluru, we run regular service drives, skill-building workshops, and fellowship events.
                             </p>
                             <p className="text-lg mt-6 text-brand-gray/80 leading-relaxed">
-                                If you want to create visible, measurable change&mdash;this is your place. As a part of Rotary International, RCSB strives hard to Connect the World and also shouts out:
+                                If you want to create visible, measurable change, this is your place. As a part of Rotary International, RCSB strives hard to Connect the World and also shouts out:
                             </p>
                             <blockquote className="mt-8 p-6 md:p-8 bg-brand-light/30 rounded-2xl border-l-4 border-brand-gold relative shadow-sm hover:shadow-md transition-shadow duration-300">
                                 <div className="absolute top-2 right-4 text-brand-gold/20 text-6xl font-serif font-black">"</div>
@@ -259,7 +259,7 @@ export default function AboutPage() {
                         <div className="relative z-10">
                             <h2 className="text-3xl md:text-5xl font-heading font-black text-white mb-6">Ready to Make an Impact?</h2>
                             <p className="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-                                Join us in creating positive change in our community. Whether you want to volunteer, collaborate, or simply learn more&mdash;we'd love to connect!
+                                Join us in creating positive change in our community. Whether you want to volunteer, collaborate, or simply learn more, we'd love to connect!
                             </p>
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">

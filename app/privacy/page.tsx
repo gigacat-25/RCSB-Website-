@@ -5,7 +5,7 @@ import { ShieldCheckIcon } from "@heroicons/react/24/outline";
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-    title: 'Privacy Policy | Rotaract Club of Swarna Bengaluru',
+    title: 'Privacy Policy',
     description: 'Read the privacy policy of the Rotaract Club of Swarna Bengaluru official website to understand how we collect, use, and protect your information.',
     alternates: {
         canonical: '/privacy',
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
                             We are committed to protecting the privacy of our visitors, members, and partners ("Data Principals" or "you").
                         </p>
 
-                        <h3 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">1. Notice of Personal Data Collected</h3>
+                        <h2 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">1. Notice of Personal Data Collected</h2>
                         <p>
                             We only collect personal data that is necessary for specified, lawful purposes. The categories of personal data we collect include:
                         </p>
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
                             <li><strong>Technical & Consent Data:</strong> IP address, browser type, device information, and cookie preferences saved via our cookie consent banner.</li>
                         </ul>
 
-                        <h3 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">2. Purpose and Lawful Basis of Processing</h3>
+                        <h2 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">2. Purpose and Lawful Basis of Processing</h2>
                         <p>
                             We process your personal data under the lawful basis of your <strong>free, specific, informed, unconditional, and unambiguous consent</strong>. The specific purposes for which we process data are:
                         </p>
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
                             <li><strong>Site Security and Administration:</strong> To prevent fraud, ensure cybersecurity, and manage administrator access.</li>
                         </ul>
 
-                        <h3 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">3. Right to Withdraw Consent</h3>
+                        <h2 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">3. Right to Withdraw Consent</h2>
                         <p>
                             You have the right to withdraw your consent for processing your personal data at any time. The withdrawal of consent does not affect the lawfulness of processing based on consent before its withdrawal. You can withdraw consent easily through these methods:
                         </p>
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
                             Note: If you withdraw consent, we may not be able to provide certain services to you (e.g., responding to your messages or sending you updates).
                         </p>
 
-                        <h3 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">4. Rights of Data Principals</h3>
+                        <h2 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">4. Rights of Data Principals</h2>
                         <p>
                             Under the DPDP Act 2023, you are a "Data Principal" and have the following statutory rights:
                         </p>
@@ -85,18 +85,18 @@ export default function PrivacyPolicyPage() {
                             To exercise any of these rights, please submit a written request to our Grievance Redressal Officer at the contact details provided below.
                         </p>
 
-                        <h3 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">5. Processing Children's Personal Data</h3>
+                        <h2 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">5. Processing Children's Personal Data</h2>
                         <p>
                             We do not knowingly collect, process, or track personal data of children under the age of 18 without verifiable parental consent. We do not engage in any behavioral monitoring, targeted advertising, or processing of children's data that is likely to cause any detrimental effect on the well-being of a child.
                         </p>
 
-                        <h3 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">6. Data Retention and Security</h3>
+                        <h2 className="text-2xl font-black text-brand-blue font-heading mt-8 mb-4">6. Data Retention and Security</h2>
                         <p>
                             We retain your personal data only for as long as necessary to fulfill the purposes outlined in this policy or as required by law. We employ industry-standard administrative, technical, and physical security measures (including Cloudflare Turnstile verification and encrypted database access) to protect your personal data from unauthorized access, alteration, disclosure, or destruction.
                         </p>
 
                         <div className="mt-12 p-6 bg-brand-blue/5 rounded-2xl border border-brand-blue/10">
-                            <h4 className="text-lg font-black text-brand-blue mb-2 font-heading">Grievance Redressal & Support</h4>
+                            <h3 className="text-lg font-black text-brand-blue mb-2 font-heading">Grievance Redressal & Support</h3>
                             <p className="text-sm leading-relaxed">
                                 If you have any questions, wish to exercise your rights, withdraw consent, or file a complaint regarding our data practices, please contact our designated Grievance Officer:
                             </p>

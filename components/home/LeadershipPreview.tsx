@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Roll, Hand, fixImageUrl, rotaryYear } from "@/components/shared/Swarna";
 
 export default function LeadershipPreview() {
   const [team, setTeam] = useState<any[]>([]);
@@ -44,88 +45,69 @@ export default function LeadershipPreview() {
     },
   };
 
-  return (
-    <section className="py-20 md:py-32 bg-white relative overflow-hidden">
-      {/* Decorative background element */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-brand-light/40 -skew-x-12 translate-x-1/2 -z-10"></div>
+  const year = rotaryYear();
 
-      <div className="container-custom">
-        <div className="mb-12 md:mb-20">
-          <span className="text-[10px] font-black text-brand-azure uppercase tracking-[0.3em] mb-4 block">Our Guiding Force</span>
-          <h2 className="text-4xl md:text-6xl font-heading font-black text-brand-blue">Meet Our Leadership</h2>
+  return (
+    <section aria-labelledby="leaders-title" className="py-24 md:py-36 bg-white relative overflow-hidden">
+      <div className="container-custom max-w-[1440px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 md:mb-16">
+          <div className="lg:col-span-8">
+            <p className="label text-brand-muted mb-5">Board of directors {year.label}</p>
+            <h2 id="leaders-title" className="display-l !text-brand-ink">Meet our leadership</h2>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <Link href="/team" className="group inline-flex items-center gap-4 font-display font-semibold text-[16px] text-brand-ink">
+              <Roll>Meet the full board</Roll>
+              <Hand />
+            </Link>
+          </div>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="space-y-6 animate-pulse">
-                <div className="aspect-[4/5] rounded-[2.5rem] bg-slate-100" />
-                <div className="h-6 w-32 bg-slate-100 rounded-lg ml-2" />
-                <div className="h-4 w-24 bg-slate-100 rounded-lg ml-2" />
+              <div key={n} className="space-y-4 animate-pulse">
+                <div className="aspect-[4/5] rounded-[1.25rem] bg-[rgba(11,31,69,0.06)]" />
+                <div className="h-5 w-32 bg-[rgba(11,31,69,0.06)] rounded" />
               </div>
             ))}
           </div>
         ) : team.length === 0 ? (
-          <div className="glass p-10 md:p-20 text-center rounded-[2rem] md:rounded-[3rem] text-slate-400 font-heading font-bold text-xl md:text-2xl italic">
-            Updating our leadership roster...
-          </div>
+          <p className="py-16 text-center text-brand-muted">The new board will be announced here soon.</p>
         ) : (
-          <motion.div 
+          <motion.ul
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-8"
           >
             {team.map((member: any, idx: number) => (
-              <motion.div 
-                key={idx} 
+              <motion.li
+                key={member.id ?? idx}
                 variants={memberVariants}
-                className="group"
+                className={`group ${idx % 2 === 1 ? "lg:mt-16" : ""}`}
               >
-                <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden mb-8 shadow-premium group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] transition-all duration-700">
-                  <div className="absolute inset-0 bg-brand-blue/10 group-hover:bg-transparent transition-colors duration-500 z-10" />
+                <div className="relative aspect-[4/5] rounded-[1.25rem] overflow-hidden mb-5 bg-brand-ground">
                   <Image
-                    src={member.image_url || "/favicon.png"}
+                    src={member.image_url ? fixImageUrl(member.image_url) : "/favicon.png"}
                     alt={member.name}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className={`transition-transform duration-1000 ${member.image_url ? 'object-cover group-hover:scale-105' : 'object-contain p-12 bg-white/50 group-hover:scale-105'}`}
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className={`transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${member.image_url ? "object-cover scale-[1.05] group-hover:scale-100" : "object-contain p-12"}`}
                   />
-                  
-                  {/* Sliding Glass Bio */}
-                  <div className="absolute inset-x-4 bottom-4 glass p-6 rounded-[1.5rem] opacity-100 sm:opacity-0 group-hover:opacity-100 translate-y-0 sm:translate-y-10 group-hover:translate-y-0 transition-all duration-500 z-20 bg-white/80 backdrop-blur-md">
-                    <p className="text-brand-blue text-[11px] italic font-medium leading-relaxed font-sans">
-                      "{member.bio || "Leading with empathy and impact."}"
-                    </p>
-                  </div>
+                  {member.bio && (
+                    <div className="absolute inset-x-3 bottom-3 bg-white/95 p-4 rounded-[0.9rem] opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hidden md:block">
+                      <p className="text-brand-ink text-[14px] leading-snug line-clamp-4">&ldquo;{member.bio}&rdquo;</p>
+                    </div>
+                  )}
                 </div>
-                <div className="px-2">
-                  <h3 className="text-2xl font-heading font-black text-brand-blue mb-2 group-hover:text-brand-azure transition-colors">{member.name}</h3>
-                  <p className="text-brand-gray/60 text-[10px] font-black uppercase tracking-[0.2em] font-sans">{member.role}</p>
-                </div>
-              </motion.div>
+                <h3 className="font-display font-semibold text-[1.2rem] md:text-[1.5rem] leading-[1.1] tracking-[-0.03em] text-brand-ink">{member.name}</h3>
+                <p className="mt-1.5 text-[14px] text-brand-muted">{member.role}</p>
+              </motion.li>
             ))}
-          </motion.div>
+          </motion.ul>
         )}
-
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-12 md:mt-20 text-center"
-        >
-          <Link
-            href="/team"
-            className="group inline-flex items-center gap-4 text-brand-blue font-black uppercase tracking-[0.2em] text-[10px] font-sans"
-          >
-            Meet the 2026-27 Board
-            <div className="w-10 h-10 rounded-full border border-slate-100 flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold group-hover:text-brand-blue transition-all duration-300 transform group-hover:translate-x-1">
-              &rarr;
-            </div>
-          </Link>
-        </motion.div>
       </div>
     </section>
   );
