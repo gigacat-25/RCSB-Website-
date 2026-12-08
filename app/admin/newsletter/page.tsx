@@ -30,6 +30,7 @@ function NewsletterForm() {
     const [selectedEmails, setSelectedEmails] = useState<Set<string>>(new Set());
     const [customEmailsInput, setCustomEmailsInput] = useState("");
     const [recipientSearch, setRecipientSearch] = useState("");
+    const [senderCategory, setSenderCategory] = useState<"newsletter" | "projects" | "events" | "no-reply">("newsletter");
     
     // Track if auto-draft has been triggered to prevent loops
     const [hasAutoDrafted, setHasAutoDrafted] = useState(false);
@@ -123,7 +124,7 @@ function NewsletterForm() {
         setStatus("loading");
         setResult(null);
         try {
-            const payload: any = { subject, body };
+            const payload: any = { subject, body, senderType: senderCategory };
             if (sendMode === "selected") {
                 payload.targetEmails = Array.from(new Set([...Array.from(selectedEmails), ...customEmailsList]));
             }
@@ -381,6 +382,60 @@ Guidelines:
                 </div>
 
                 <form onSubmit={handleSend} className="space-y-8">
+                    <div>
+                        <label className="block text-xs font-black text-brand-blue uppercase tracking-[0.2em] mb-3 ml-1">Sender Identity</label>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setSenderCategory("newsletter")}
+                                className={`p-3 rounded-xl border text-left transition-all ${
+                                    senderCategory === "newsletter"
+                                        ? "bg-brand-blue text-white border-brand-blue shadow-sm"
+                                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-blue/30"
+                                }`}
+                            >
+                                <div className="text-xs font-bold">📰 Newsletter</div>
+                                <div className="text-[10px] opacity-75 truncate">newsletter@rotaractswarnabengaluru.in</div>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setSenderCategory("projects")}
+                                className={`p-3 rounded-xl border text-left transition-all ${
+                                    senderCategory === "projects"
+                                        ? "bg-brand-blue text-white border-brand-blue shadow-sm"
+                                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-blue/30"
+                                }`}
+                            >
+                                <div className="text-xs font-bold">🚀 Projects</div>
+                                <div className="text-[10px] opacity-75 truncate">projects@rotaractswarnabengaluru.in</div>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setSenderCategory("events")}
+                                className={`p-3 rounded-xl border text-left transition-all ${
+                                    senderCategory === "events"
+                                        ? "bg-brand-blue text-white border-brand-blue shadow-sm"
+                                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-blue/30"
+                                }`}
+                            >
+                                <div className="text-xs font-bold">📅 Events</div>
+                                <div className="text-[10px] opacity-75 truncate">events@rotaractswarnabengaluru.in</div>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setSenderCategory("no-reply")}
+                                className={`p-3 rounded-xl border text-left transition-all ${
+                                    senderCategory === "no-reply"
+                                        ? "bg-brand-blue text-white border-brand-blue shadow-sm"
+                                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-blue/30"
+                                }`}
+                            >
+                                <div className="text-xs font-bold">🔔 Official Notice</div>
+                                <div className="text-[10px] opacity-75 truncate">no-reply@rotaractswarnabengaluru.in</div>
+                            </button>
+                        </div>
+                    </div>
+
                     <div>
                         <label className="block text-xs font-black text-brand-blue uppercase tracking-[0.2em] mb-3 ml-1">Email Subject Line</label>
                         <input

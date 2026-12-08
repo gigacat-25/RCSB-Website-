@@ -1,11 +1,108 @@
 // lib/email-utils.ts
 
+export type EmailCategory = 'projects' | 'events' | 'no-reply' | 'newsletter' | 'contact' | 'default';
+
+const POSTA_API_URL = process.env.POSTA_API_URL || "https://posta.thescene.co.in";
+const POSTA_API_KEY = process.env.POSTA_API_KEY;
+const POSTA_EMAIL_DOMAIN = process.env.POSTA_EMAIL_DOMAIN || "rotaractswarnabengaluru.in";
+
 const GMAIL_CLIENT_ID = process.env.GMAIL_CLIENT_ID;
 const GMAIL_CLIENT_SECRET = process.env.GMAIL_CLIENT_SECRET;
 const GMAIL_REFRESH_TOKEN = process.env.GMAIL_REFRESH_TOKEN;
 const GMAIL_USER = process.env.GMAIL_USER || "rcsb.allert@gmail.com";
-const EMAIL_FROM = process.env.EMAIL_FROM || `Rotaract Swarna Bengaluru <${GMAIL_USER}>`;
-const SITE_URL = "https://rotaractswarnabengaluru.in";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rotaractswarnabengaluru.in";
+
+/**
+ * Returns the appropriate sender RFC 5322 string based on the context/category:
+ * - projects:   Rotaract Swarna Bengaluru - Projects <projects@rotaractswarnabengaluru.in>
+ * - events:     Rotaract Swarna Bengaluru - Events <events@rotaractswarnabengaluru.in>
+ * - no-reply:   Rotaract Swarna Bengaluru <no-reply@rotaractswarnabengaluru.in>
+ * - newsletter: Rotaract Swarna Bengaluru Newsletter <newsletter@rotaractswarnabengaluru.in>
+ * - contact:    Rotaract Swarna Bengaluru <contact@rotaractswarnabengaluru.in>
+ */
+export function getSenderEmail(category: EmailCategory = 'default'): string {
+    const domain = POSTA_EMAIL_DOMAIN;
+    switch (category) {
+        case 'projects':
+            return process.env.EMAIL_FROM_PROJECTS || `Rotaract Swarna Bengaluru - Projects <projects@${domain}>`;
+        case 'events':
+            return process.env.EMAIL_FROM_EVENTS || `Rotaract Swarna Bengaluru - Events <events@${domain}>`;
+        case 'no-reply':
+            return process.env.EMAIL_FROM_NOREPLY || `Rotaract Swarna Bengaluru <no-reply@${domain}>`;
+        case 'newsletter':
+            return process.env.EMAIL_FROM_NEWSLETTER || `Rotaract Swarna Bengaluru Newsletter <newsletter@${domain}>`;
+        case 'contact':
+            return process.env.EMAIL_FROM_CONTACT || `Rotaract Swarna Bengaluru <contact@${domain}>`;
+        default:
+            return process.env.EMAIL_FROM || `Rotaract Swarna Bengaluru <no-reply@${domain}>`;
+    }
+}
+
+export interface PostaSendParams {
+    to: string | string[];
+    subject: string;
+    html: string;
+    text?: string;
+    from?: string;
+    category?: EmailCategory;
+    unsubscribeUrl?: string;
+}
+
+/**
+ * Send an email directly via the Posta HTTP API.
+ */
+export async function sendEmailPosta({
+    to,
+    subject,
+    html,
+    text,
+    from,
+    category,
+    unsubscribeUrl
+}: PostaSendParams) {
+    if (!POSTA_API_KEY) {
+        throw new Error("POSTA_API_KEY is not configured.");
+    }
+
+    const sender = from || getSenderEmail(category || 'default');
+    const recipients = Array.isArray(to) ? to : [to];
+
+    const payload: Record<string, any> = {
+        from: sender,
+        to: recipients,
+        subject,
+        html,
+    };
+
+    if (text) {
+        payload.text = text;
+    }
+
+    if (unsubscribeUrl) {
+        payload.unsubscribe = {
+            url: unsubscribeUrl,
+            one_click: true
+        };
+    }
+
+    const apiUrl = `${POSTA_API_URL.replace(/\/+$/, '')}/api/v1/emails/send`;
+    const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${POSTA_API_KEY}`,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        const errMsg = errData.error?.message || errData.error?.error || errData.error || `HTTP ${res.status}: Failed to send via Posta`;
+        throw new Error(typeof errMsg === 'string' ? errMsg : JSON.stringify(errMsg));
+    }
+
+    return await res.json();
+}
 
 export async function getGmailAccessToken() {
     const params = new URLSearchParams({
@@ -133,28 +230,72 @@ export function buildEmailHtml(subject: string, body: string, unsubscribeUrl?: s
 </html>`;
 }
 
-export async function sendEmail(to: string, subject: string, body: string, unsubscribeUrl?: string) {
-    if (!GMAIL_REFRESH_TOKEN || GMAIL_REFRESH_TOKEN.includes('put_your')) {
-        throw new Error("Gmail API is not configured correctly.");
-    }
+/**
+ * Main sendEmail function.
+ * Uses Posta API as primary with dynamic sender routing; falls back to Gmail API if Posta is not configured.
+ */
+export async function sendEmail(
+    to: string | string[],
+    subject: string,
+    body: string,
+    unsubscribeUrl?: string,
+    categoryOrFrom?: EmailCategory | string
+) {
+    const category: EmailCategory = 
+        categoryOrFrom && ['projects', 'events', 'no-reply', 'newsletter', 'contact', 'default'].includes(categoryOrFrom as EmailCategory)
+            ? (categoryOrFrom as EmailCategory)
+            : 'default';
 
-    const accessToken = await getGmailAccessToken();
+    const customFrom = categoryOrFrom && !['projects', 'events', 'no-reply', 'newsletter', 'contact', 'default'].includes(categoryOrFrom as EmailCategory)
+        ? categoryOrFrom
+        : undefined;
+
+    const from = customFrom || getSenderEmail(category);
     const html = buildEmailHtml(subject, body, unsubscribeUrl);
-    const raw = createRawEmail(to, EMAIL_FROM, subject, html);
 
-    const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/send`, {
-        method: "POST",
-        headers: {
-            "Authorization": `Bearer ${accessToken}`,
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ raw }),
-    });
-
-    if (!res.ok) {
-        const errData = await res.json();
-        throw new Error(errData.error?.message || "Failed to send via Gmail API");
+    // 1. Primary: Posta API
+    if (POSTA_API_KEY && !POSTA_API_KEY.includes('put_your')) {
+        try {
+            return await sendEmailPosta({
+                to,
+                subject,
+                html,
+                from,
+                category,
+                unsubscribeUrl,
+            });
+        } catch (postaErr: any) {
+            console.error(`[Posta Send Failed] ${postaErr.message}. Attempting fallback...`);
+            // If fallback not available, rethrow
+            if (!GMAIL_REFRESH_TOKEN || GMAIL_REFRESH_TOKEN.includes('put_your')) {
+                throw postaErr;
+            }
+        }
     }
 
-    return await res.json();
+    // 2. Fallback: Gmail API
+    if (GMAIL_REFRESH_TOKEN && !GMAIL_REFRESH_TOKEN.includes('put_your')) {
+        const accessToken = await getGmailAccessToken();
+        const recipientStr = Array.isArray(to) ? to.join(', ') : to;
+        const raw = createRawEmail(recipientStr, from, subject, html);
+
+        const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/send`, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${accessToken}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ raw }),
+        });
+
+        if (!res.ok) {
+            const errData = await res.json();
+            throw new Error(errData.error?.message || "Failed to send via Gmail API");
+        }
+
+        return await res.json();
+    }
+
+    throw new Error("No active email service configured. Please set POSTA_API_KEY or GMAIL_REFRESH_TOKEN in environment variables.");
 }
+

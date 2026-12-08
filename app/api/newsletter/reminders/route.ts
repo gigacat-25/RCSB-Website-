@@ -102,6 +102,7 @@ export async function POST(request: Request) {
                     body: JSON.stringify({
                         subject: aiContent.subject,
                         body: aiContent.body,
+                        senderType: project.type === 'event' ? 'events' : 'projects',
                     }),
                 });
 
@@ -166,6 +167,7 @@ export async function POST(request: Request) {
                         body: JSON.stringify({
                             subject: aiContent.subject,
                             body: aiContent.body,
+                            senderType: p.type === 'event' ? 'events' : 'projects',
                         }),
                     });
 

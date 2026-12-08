@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
                 <p style="margin-top:24px;">Best regards,<br/><strong>Rotaract Club of Swarna Bengaluru</strong></p>
             `;
 
-            sendEmail(body.email, userSubject, userBody).catch(err => 
+            sendEmail(body.email, userSubject, userBody, undefined, 'newsletter').catch(err => 
                 console.error("[Newsletter Subscribe] Welcome email failed:", err)
             );
         }

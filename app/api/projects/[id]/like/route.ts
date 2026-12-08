@@ -54,6 +54,7 @@ export async function POST(
                 body: JSON.stringify({
                     subject: `🔥 Trending on RCSB: "${project.title || "Popular Blog Post"}"`,
                     body: emailBody,
+                    senderType: 'projects',
                     _internal: true, // bypass Clerk auth for internal calls
                 }),
             }).catch(() => {/* non-critical, silent fail */ });

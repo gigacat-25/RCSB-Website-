@@ -435,7 +435,8 @@ export default function AdminMessagesPage() {
                                       body: JSON.stringify({
                                         subject: replySubject,
                                         body: replyBody.replace(/\n/g, "<br/>"),
-                                        targetEmails: [msg.email]
+                                        targetEmails: [msg.email],
+                                        senderType: "contact"
                                       })
                                     });
                                     const data = await res.json();

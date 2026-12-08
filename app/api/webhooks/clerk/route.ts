@@ -83,8 +83,8 @@ export async function POST(req: Request) {
           <p>Cheers,<br/><strong>The RCSB Team</strong></p>
         `;
 
-                await sendEmail(email, subject, emailBody);
-                console.log(`[Clerk Webhook] Welcome email sent to ${email}`);
+                await sendEmail(email, subject, emailBody, undefined, 'no-reply');
+                console.log(`[Clerk Webhook] Welcome email sent to ${email} from no-reply`);
 
                 // 2. Auto-subscribe to newsletter (Worker D1 Sync)
                 const subRes = await fetch(`${WORKER_URL}/api/newsletter/subscribe`, {
@@ -143,8 +143,8 @@ export async function POST(req: Request) {
                         <p>Best regards,<br/><strong>The RCSB Team</strong></p>
                     `;
 
-                    await sendEmail(email, subject, emailBody);
-                    console.log(`[Clerk Webhook] Goodbye email successfully sent to ${email}`);
+                    await sendEmail(email, subject, emailBody, undefined, 'no-reply');
+                    console.log(`[Clerk Webhook] Goodbye email successfully sent to ${email} from no-reply`);
                 }
             } else {
                 const errText = await lookupRes.text();

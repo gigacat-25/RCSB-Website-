@@ -114,7 +114,7 @@ export async function POST(request: Request) {
         // Send to all appointed admins in parallel
         await Promise.allSettled(
           adminEmails.map((adminEmail) =>
-            sendEmail(adminEmail, subject, emailBody)
+            sendEmail(adminEmail, subject, emailBody, undefined, 'contact')
           )
         );
 
@@ -135,7 +135,7 @@ export async function POST(request: Request) {
           <p style="margin-top:24px;">Best regards,<br/><strong>Rotaract Club of Swarna Bengaluru</strong></p>
         `;
 
-        sendEmail(email, userSubject, userBody).catch(err => 
+        sendEmail(email, userSubject, userBody, undefined, 'contact').catch(err => 
           console.error("[Contact] User thank-you email failed:", err)
         );
       }
